@@ -1,0 +1,1151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WatchGalore 265 — Men's Essentials</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- 3D Model Viewer -->
+  <script type="module" src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js"></script>
+
+  <style>
+    /* ── RESET & BASE ─────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --gold:        #C6973F;
+      --gold-light:  #E8C27A;
+      --gold-dim:    rgba(198,151,63,.18);
+      --black:       #080808;
+      --surface:     #111111;
+      --surface2:    #181818;
+      --text:        #F0EDE6;
+      --muted:       #7A7570;
+      --border:      rgba(198,151,63,.22);
+      --ff-display:  'Cormorant Garamond', serif;
+      --ff-body:     'Outfit', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--black);
+      color: var(--text);
+      font-family: var(--ff-body);
+      font-weight: 300;
+      overflow-x: hidden;
+      cursor: default;
+    }
+
+    ::selection { background: var(--gold); color: var(--black); }
+
+    /* ── NOISE OVERLAY ────────────────────────────── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E");
+      opacity: .028;
+      pointer-events: none;
+      z-index: 9999;
+    }
+
+    /* ── NAV ──────────────────────────────────────── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 22px 60px;
+      background: rgba(8,8,8,.75);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border);
+      transition: padding .3s;
+    }
+
+    .nav-logo {
+      display: flex;
+      flex-direction: column;
+      line-height: 1;
+      text-decoration: none;
+    }
+    .nav-logo-top {
+      font-family: var(--ff-display);
+      font-size: 1.35rem;
+      font-weight: 600;
+      color: var(--text);
+      letter-spacing: .05em;
+    }
+    .nav-logo-top span { color: var(--gold); }
+    .nav-logo-sub {
+      font-size: .55rem;
+      letter-spacing: .22em;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin-top: 3px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 42px;
+      list-style: none;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: .8rem;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      transition: color .25s;
+      position: relative;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px; left: 0;
+      width: 0; height: 1px;
+      background: var(--gold);
+      transition: width .3s;
+    }
+    .nav-links a:hover { color: var(--gold-light); }
+    .nav-links a:hover::after { width: 100%; }
+    .nav-links a.active { color: var(--text); }
+    .nav-links a.active::after { width: 100%; }
+
+    .nav-cta {
+      background: var(--gold);
+      color: var(--black) !important;
+      padding: 9px 24px;
+      border-radius: 2px;
+      font-weight: 500 !important;
+      letter-spacing: .1em !important;
+      transition: background .25s, transform .2s !important;
+    }
+    .nav-cta::after { display: none !important; }
+    .nav-cta:hover { background: var(--gold-light) !important; transform: translateY(-1px); }
+
+    /* ── HERO ─────────────────────────────────────── */
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      padding: 0 60px;
+      padding-top: 90px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* radial glow behind watch */
+    .hero::after {
+      content: '';
+      position: absolute;
+      right: 8%;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 520px;
+      height: 520px;
+      background: radial-gradient(circle, rgba(198,151,63,.18) 0%, transparent 70%);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .hero-left {
+      max-width: 580px;
+      animation: fadeUp .9s ease both;
+    }
+
+    .hero-eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: .7rem;
+      letter-spacing: .3em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 28px;
+    }
+    .hero-eyebrow::before {
+      content: '';
+      width: 36px; height: 1px;
+      background: var(--gold);
+    }
+
+    .hero-title {
+      font-family: var(--ff-display);
+      font-size: clamp(3.8rem, 6vw, 6.5rem);
+      font-weight: 300;
+      line-height: 1.02;
+      letter-spacing: -.01em;
+      margin-bottom: 28px;
+    }
+    .hero-title em {
+      font-style: italic;
+      color: var(--gold);
+    }
+
+    .hero-sub {
+      font-size: 1rem;
+      color: var(--muted);
+      line-height: 1.75;
+      max-width: 400px;
+      margin-bottom: 48px;
+      font-weight: 300;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: var(--gold);
+      color: var(--black);
+      border: none;
+      padding: 15px 36px;
+      font-family: var(--ff-body);
+      font-size: .8rem;
+      font-weight: 600;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      cursor: pointer;
+      border-radius: 2px;
+      transition: background .25s, transform .2s, box-shadow .2s;
+      text-decoration: none;
+    }
+    .btn-primary:hover {
+      background: var(--gold-light);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(198,151,63,.3);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 15px 36px;
+      font-family: var(--ff-body);
+      font-size: .8rem;
+      font-weight: 400;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      cursor: pointer;
+      border-radius: 2px;
+      transition: border-color .25s, color .25s;
+      text-decoration: none;
+    }
+    .btn-ghost:hover { border-color: var(--gold); color: var(--gold-light); }
+
+    .hero-badges {
+      display: flex;
+      gap: 32px;
+      margin-top: 52px;
+      padding-top: 52px;
+      border-top: 1px solid var(--border);
+    }
+    .badge-item { display: flex; flex-direction: column; gap: 4px; }
+    .badge-num {
+      font-family: var(--ff-display);
+      font-size: 2rem;
+      font-weight: 600;
+      color: var(--gold);
+      line-height: 1;
+    }
+    .badge-label {
+      font-size: .65rem;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    /* 3D WATCH VIEWER */
+    .hero-right {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+      z-index: 1;
+      animation: fadeIn 1.2s ease both .3s;
+    }
+
+    model-viewer {
+      width: 480px;
+      height: 560px;
+      background: transparent;
+      --poster-color: transparent;
+    }
+
+    /* Fallback watch display if no .glb */
+    .watch-fallback {
+      width: 340px;
+      height: 340px;
+      border-radius: 50%;
+      border: 2px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      background: radial-gradient(circle at 40% 35%, #2a2a2a, #0d0d0d);
+      box-shadow: 0 0 80px rgba(198,151,63,.12), inset 0 0 40px rgba(0,0,0,.8);
+      animation: rotateSlow 20s linear infinite;
+    }
+    .watch-fallback::before {
+      content: '';
+      position: absolute;
+      inset: 12px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+    }
+    .watch-inner-icon {
+      font-size: 5rem;
+      opacity: .6;
+      filter: drop-shadow(0 0 20px rgba(198,151,63,.5));
+    }
+
+    /* floating tag */
+    .hero-tag {
+      position: absolute;
+      bottom: 80px;
+      right: 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 14px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      animation: float 4s ease-in-out infinite;
+      backdrop-filter: blur(10px);
+    }
+    .hero-tag-label { font-size: .6rem; letter-spacing: .2em; color: var(--muted); text-transform: uppercase; }
+    .hero-tag-val { font-family: var(--ff-display); font-size: 1.4rem; font-weight: 600; color: var(--gold); }
+
+    .live-dot {
+      position: absolute;
+      top: 80px;
+      left: 30px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 30px;
+      padding: 8px 16px;
+      font-size: .65rem;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--muted);
+      animation: float 4s ease-in-out infinite .5s;
+    }
+    .live-dot::before {
+      content: '';
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: #4ade80;
+      box-shadow: 0 0 8px #4ade80;
+      animation: pulse 1.5s ease-in-out infinite;
+    }
+
+    /* ── MARQUEE ──────────────────────────────────── */
+    .marquee-section {
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 18px 0;
+      overflow: hidden;
+      background: var(--surface);
+    }
+    .marquee-track {
+      display: flex;
+      gap: 0;
+      animation: marquee 22s linear infinite;
+      width: max-content;
+    }
+    .marquee-item {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      padding: 0 48px;
+      white-space: nowrap;
+      font-size: .7rem;
+      letter-spacing: .25em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .marquee-item span { color: var(--gold); font-size: .9rem; }
+
+    /* ── PRODUCTS ─────────────────────────────────── */
+    .section {
+      padding: 120px 60px;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 64px;
+    }
+
+    .section-eyebrow {
+      font-size: .65rem;
+      letter-spacing: .3em;
+      text-transform: uppercase;
+      color: var(--gold);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .section-eyebrow::before { content: ''; width: 24px; height: 1px; background: var(--gold); }
+
+    .section-title {
+      font-family: var(--ff-display);
+      font-size: clamp(2.4rem, 3.5vw, 3.5rem);
+      font-weight: 300;
+      line-height: 1.1;
+    }
+    .section-title em { font-style: italic; color: var(--gold); }
+
+    .section-link {
+      font-size: .7rem;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: gap .2s;
+      flex-shrink: 0;
+      margin-bottom: 6px;
+    }
+    .section-link:hover { gap: 14px; }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+    }
+
+    .product-card {
+      position: relative;
+      aspect-ratio: 3/4;
+      overflow: hidden;
+      background: var(--surface2);
+      cursor: pointer;
+    }
+    .product-card:first-child {
+      grid-row: span 2;
+      aspect-ratio: auto;
+    }
+
+    .product-img-placeholder {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      background: var(--surface2);
+      transition: transform .5s ease;
+      font-size: 3rem;
+      opacity: .2;
+    }
+    .product-card:hover .product-img-placeholder { transform: scale(1.04); }
+
+    /* When actual images are added, use this class */
+    .product-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform .5s ease;
+    }
+    .product-card:hover img { transform: scale(1.06); }
+
+    .product-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,.85) 0%, transparent 55%);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 28px;
+      opacity: 0;
+      transition: opacity .35s;
+    }
+    .product-card:hover .product-overlay { opacity: 1; }
+
+    .product-name {
+      font-family: var(--ff-display);
+      font-size: 1.5rem;
+      font-weight: 400;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+    .product-type {
+      font-size: .65rem;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .product-add-btn {
+      position: absolute;
+      top: 20px; right: 20px;
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      background: var(--gold);
+      color: var(--black);
+      border: none;
+      font-size: 1.3rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      opacity: 0;
+      transform: scale(0.8);
+      transition: opacity .3s, transform .3s;
+      line-height: 1;
+    }
+    .product-card:hover .product-add-btn { opacity: 1; transform: scale(1); }
+
+    /* Placeholder grid items styling */
+    .ph-label {
+      font-size: .65rem;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    /* ── BRAND STATEMENT ──────────────────────────── */
+    .statement-section {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 100px 60px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .statement-left {}
+
+    .statement-quote {
+      font-family: var(--ff-display);
+      font-size: clamp(2rem, 3vw, 3rem);
+      font-weight: 300;
+      font-style: italic;
+      line-height: 1.3;
+      color: var(--text);
+      border-left: 2px solid var(--gold);
+      padding-left: 32px;
+    }
+    .statement-quote strong {
+      display: block;
+      font-style: normal;
+      font-weight: 600;
+      color: var(--gold);
+    }
+
+    .statement-right {
+      display: flex;
+      flex-direction: column;
+      gap: 36px;
+    }
+
+    .feature-item {
+      display: flex;
+      gap: 20px;
+      align-items: flex-start;
+    }
+    .feature-icon {
+      width: 42px;
+      height: 42px;
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+      color: var(--gold);
+      background: var(--gold-dim);
+    }
+    .feature-title {
+      font-size: .85rem;
+      font-weight: 500;
+      letter-spacing: .05em;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+    .feature-desc {
+      font-size: .8rem;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    /* ── DELIVERY STRIP ───────────────────────────── */
+    .delivery-section {
+      padding: 100px 60px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2px;
+    }
+
+    .delivery-card {
+      background: var(--surface2);
+      padding: 44px 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      border: 1px solid transparent;
+      transition: border-color .3s, background .3s;
+      cursor: default;
+    }
+    .delivery-card:hover { border-color: var(--border); background: var(--surface); }
+
+    .delivery-icon { font-size: 1.8rem; }
+    .delivery-title {
+      font-family: var(--ff-display);
+      font-size: 1.3rem;
+      font-weight: 400;
+      color: var(--text);
+    }
+    .delivery-desc {
+      font-size: .78rem;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+    .delivery-tag {
+      font-size: .6rem;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-top: auto;
+    }
+
+    /* ── INSTAGRAM STRIP ──────────────────────────── */
+    .instagram-section {
+      padding: 0 0 100px;
+      text-align: center;
+    }
+    .instagram-inner {
+      padding: 0 60px;
+      margin-bottom: 48px;
+    }
+    .instagram-handle {
+      font-family: var(--ff-display);
+      font-size: clamp(1.6rem, 2.5vw, 2.5rem);
+      font-weight: 300;
+    }
+    .instagram-handle a {
+      color: var(--gold);
+      text-decoration: none;
+      font-style: italic;
+    }
+
+    .insta-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 3px;
+    }
+    .insta-cell {
+      aspect-ratio: 1;
+      background: var(--surface2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      opacity: .3;
+      transition: opacity .3s;
+      cursor: pointer;
+      overflow: hidden;
+    }
+    .insta-cell:hover { opacity: .7; }
+    .insta-cell img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* ── CONTACT BAR ──────────────────────────────── */
+    .contact-bar {
+      background: var(--gold);
+      padding: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 24px;
+    }
+    .contact-bar-left {}
+    .contact-bar-eyebrow {
+      font-size: .65rem;
+      letter-spacing: .25em;
+      text-transform: uppercase;
+      color: rgba(0,0,0,.5);
+      margin-bottom: 10px;
+    }
+    .contact-bar-title {
+      font-family: var(--ff-display);
+      font-size: clamp(1.8rem, 2.8vw, 2.8rem);
+      font-weight: 600;
+      color: var(--black);
+      line-height: 1.1;
+    }
+    .contact-bar-actions { display: flex; gap: 14px; flex-wrap: wrap; }
+    .btn-dark {
+      background: var(--black);
+      color: var(--gold);
+      border: none;
+      padding: 15px 32px;
+      font-family: var(--ff-body);
+      font-size: .78rem;
+      font-weight: 600;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      cursor: pointer;
+      border-radius: 2px;
+      text-decoration: none;
+      display: inline-block;
+      transition: opacity .2s;
+    }
+    .btn-dark:hover { opacity: .85; }
+    .btn-outline-dark {
+      background: transparent;
+      color: var(--black);
+      border: 2px solid rgba(0,0,0,.3);
+      padding: 13px 32px;
+      font-family: var(--ff-body);
+      font-size: .78rem;
+      font-weight: 500;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      cursor: pointer;
+      border-radius: 2px;
+      text-decoration: none;
+      display: inline-block;
+      transition: border-color .2s;
+    }
+    .btn-outline-dark:hover { border-color: rgba(0,0,0,.7); }
+
+    /* ── FOOTER ───────────────────────────────────── */
+    footer {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 24px;
+    }
+    .footer-logo {
+      font-family: var(--ff-display);
+      font-size: 1.4rem;
+      font-weight: 600;
+      letter-spacing: .04em;
+    }
+    .footer-logo span { color: var(--gold); }
+    .footer-sub {
+      font-size: .6rem;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+    .footer-links {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+    }
+    .footer-links a {
+      font-size: .7rem;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color .2s;
+    }
+    .footer-links a:hover { color: var(--gold); }
+    .footer-copy {
+      font-size: .65rem;
+      color: var(--muted);
+      letter-spacing: .05em;
+    }
+
+    /* ── ANIMATIONS ───────────────────────────────── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+    @keyframes rotateSlow {
+      from { transform: rotate(0deg); }
+      to   { transform: rotate(360deg); }
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50%       { transform: translateY(-10px); }
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50%       { opacity: .5; transform: scale(.85); }
+    }
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+
+    /* scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ── RESPONSIVE (basic) ───────────────────────── */
+    @media (max-width: 900px) {
+      nav { padding: 18px 24px; }
+      .nav-links { gap: 20px; }
+      .hero { grid-template-columns: 1fr; padding: 120px 24px 60px; text-align: center; }
+      .hero-left { max-width: 100%; }
+      .hero-eyebrow { justify-content: center; }
+      .hero-sub { margin: 0 auto 48px; }
+      .hero-actions { justify-content: center; }
+      .hero-badges { justify-content: center; }
+      .hero-right { display: none; }
+      .hero::after { display: none; }
+      .section { padding: 80px 24px; }
+      .section-header { flex-direction: column; align-items: flex-start; gap: 20px; }
+      .products-grid { grid-template-columns: 1fr 1fr; }
+      .product-card:first-child { grid-row: auto; }
+      .statement-section { grid-template-columns: 1fr; padding: 80px 24px; }
+      .delivery-section { grid-template-columns: 1fr 1fr; padding: 60px 24px; }
+      .insta-grid { grid-template-columns: repeat(3, 1fr); }
+      .contact-bar { padding: 40px 24px; }
+      footer { padding: 40px 24px; flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── NAV ───────────────────────────────────────── -->
+  <nav>
+    <a class="nav-logo" href="#">
+      <span class="nav-logo-top">WatchGalore <span>265</span></span>
+      <span class="nav-logo-sub">And Other Men's Essentials</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#" class="active">Home</a></li>
+      <li><a href="#">Products</a></li>
+      <li><a href="#">About</a></li>
+      <li><a href="#">Contact</a></li>
+      <li><a href="#" class="nav-cta">Shop Now</a></li>
+    </ul>
+  </nav>
+
+  <!-- ── HERO ──────────────────────────────────────── -->
+  <section class="hero">
+    <div class="hero-left">
+      <div class="hero-eyebrow">Blantyre, Malawi · Est. 2020</div>
+      <h1 class="hero-title">
+        Wear Time<br>
+        <em>Differently.</em>
+      </h1>
+      <p class="hero-sub">
+        Curated luxury watches, designer belts and men's essentials. 
+        We deliver nationwide across Malawi — with style that speaks for itself.
+      </p>
+      <div class="hero-actions">
+        <a href="#" class="btn-primary">Explore Collection →</a>
+        <a href="#" class="btn-ghost">Learn More</a>
+      </div>
+      <div class="hero-badges">
+        <div class="badge-item">
+          <span class="badge-num">449+</span>
+          <span class="badge-label">Products Listed</span>
+        </div>
+        <div class="badge-item">
+          <span class="badge-num">2.6k</span>
+          <span class="badge-label">Happy Customers</span>
+        </div>
+        <div class="badge-item">
+          <span class="badge-num">5★</span>
+          <span class="badge-label">Avg. Rating</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-right">
+      <!--
+        REPLACE src="your-watch.glb" with your actual .glb file path.
+        Download a watch model from sketchfab.com or poly.pizza
+      -->
+      <model-viewer
+        src="watch.glb"
+        alt="Luxury watch 3D model"
+        auto-rotate
+        auto-rotate-delay="0"
+        rotation-per-second="20deg"
+        camera-controls
+        disable-zoom
+        shadow-intensity="1"
+        environment-image="neutral"
+        exposure="0.8">
+        <!-- Fallback shown while model loads or if no .glb file yet -->
+        <div slot="poster" class="watch-fallback">
+          <span class="watch-inner-icon">⌚</span>
+        </div>
+      </model-viewer>
+
+      <!-- floating UI chips -->
+      <div class="live-dot">Nationwide Delivery</div>
+      <div class="hero-tag">
+        <span class="hero-tag-label">New Arrivals</span>
+        <span class="hero-tag-val">This Week</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── MARQUEE ─────────────────────────────────────── -->
+  <div class="marquee-section">
+    <div class="marquee-track">
+      <!-- Duplicated for seamless loop -->
+      <span class="marquee-item"><span>◆</span> Luxury Watches</span>
+      <span class="marquee-item"><span>◆</span> Designer Belts</span>
+      <span class="marquee-item"><span>◆</span> Premium Wallets</span>
+      <span class="marquee-item"><span>◆</span> Men's Essentials</span>
+      <span class="marquee-item"><span>◆</span> Nationwide Delivery</span>
+      <span class="marquee-item"><span>◆</span> Hublot · Gucci · CK · Diesel</span>
+      <span class="marquee-item"><span>◆</span> Blantyre · Lilongwe · Mzuzu</span>
+      <span class="marquee-item"><span>◆</span> Luxury Watches</span>
+      <span class="marquee-item"><span>◆</span> Designer Belts</span>
+      <span class="marquee-item"><span>◆</span> Premium Wallets</span>
+      <span class="marquee-item"><span>◆</span> Men's Essentials</span>
+      <span class="marquee-item"><span>◆</span> Nationwide Delivery</span>
+      <span class="marquee-item"><span>◆</span> Hublot · Gucci · CK · Diesel</span>
+      <span class="marquee-item"><span>◆</span> Blantyre · Lilongwe · Mzuzu</span>
+    </div>
+  </div>
+
+  <!-- ── PRODUCTS ─────────────────────────────────────── -->
+  <section class="section" id="products">
+    <div class="section-header reveal">
+      <div>
+        <div class="section-eyebrow">Our Collection</div>
+        <h2 class="section-title">Crafted for the<br><em>Modern Man</em></h2>
+      </div>
+      <a href="#" class="section-link">View All Products →</a>
+    </div>
+
+    <!--
+      PRODUCT CARDS — Replace the .product-img-placeholder divs
+      with <img src="your-image.jpg" alt="..."> inside each .product-card
+      
+      Example:
+      <div class="product-card">
+        <img src="images/watch1.jpg" alt="Hublot Skeleton Watch" />
+        <div class="product-overlay">...</div>
+        <button class="product-add-btn">+</button>
+      </div>
+    -->
+    <div class="products-grid reveal">
+
+      <div class="product-card">
+        <img src="watch1.png" alt="">
+        <div class="product-overlay">
+          <span class="product-type">Featured · Watches</span>
+          <span class="product-name">Skeleton Collection</span>
+        </div>
+        <button class="product-add-btn">+</button>
+      </div>
+
+      <div class="product-card">
+        <img src="watch2.png" alt="">
+        
+        <div class="product-overlay">
+          <span class="product-type">Accessories · Belts</span>
+          <span class="product-name">Designer Belts</span>
+        </div>
+        <button class="product-add-btn">+</button>
+      </div>
+
+      <div class="product-card">
+        <img src="watch3.png" alt="">
+        <div class="product-overlay">
+          <span class="product-type">Timepieces</span>
+          <span class="product-name">Luxury Watches</span>
+        </div>
+        <button class="product-add-btn">+</button>
+      </div>
+
+      <div class="product-card">
+        <img src="watch4.png" alt="">
+        <div class="product-overlay">
+          <span class="product-type">Accessories · Wallets</span>
+          <span class="product-name">Premium Wallets</span>
+        </div>
+        <button class="product-add-btn">+</button>
+      </div>
+
+      <div class="product-card">
+        <img src="watch1.png" alt="">
+        <div class="product-overlay">
+          <span class="product-type">New Arrival</span>
+          <span class="product-name">Sport Editions</span>
+        </div>
+        <button class="product-add-btn">+</button>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ── BRAND STATEMENT ─────────────────────────────── -->
+  <div class="statement-section">
+    <div class="statement-left reveal">
+      <div class="section-eyebrow" style="margin-bottom:24px;">Our Philosophy</div>
+      <blockquote class="statement-quote">
+        Time is the most luxurious thing a man can wear —
+        <strong>make it count.</strong>
+      </blockquote>
+    </div>
+    <div class="statement-right reveal">
+      <div class="feature-item">
+        <div class="feature-icon">✦</div>
+        <div>
+          <div class="feature-title">Curated Selection</div>
+          <div class="feature-desc">Every piece is hand-picked for quality, style and craftsmanship. No compromises, no counterfeits.</div>
+        </div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">📦</div>
+        <div>
+          <div class="feature-title">Nationwide Delivery</div>
+          <div class="feature-desc">We deliver to Blantyre, Lilongwe, Mzuzu, Kasungu, Zomba and beyond — right to your door.</div>
+        </div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">★</div>
+        <div>
+          <div class="feature-title">Proven Track Record</div>
+          <div class="feature-desc">Over 2,600 satisfied customers across Malawi, with glowing reviews and repeat buyers.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── DELIVERY CARDS ──────────────────────────────── -->
+  <section class="delivery-section reveal">
+    <div class="delivery-card">
+      <div class="delivery-icon">🗺️</div>
+      <div class="delivery-title">Blantyre HQ</div>
+      <div class="delivery-desc">Visit us at Escom Road, Hajra Plaza, Limbe. Walk in, try on, take home.</div>
+      <div class="delivery-tag">In-Store</div>
+    </div>
+    <div class="delivery-card">
+      <div class="delivery-icon">📦</div>
+      <div class="delivery-title">Fast Delivery</div>
+      <div class="delivery-desc">Order via WhatsApp or Instagram and get your order delivered across Malawi.</div>
+      <div class="delivery-tag">Nationwide</div>
+    </div>
+    <div class="delivery-card">
+      <div class="delivery-icon">💬</div>
+      <div class="delivery-title">Easy Ordering</div>
+      <div class="delivery-desc">Chat directly on WhatsApp: 0888 810 581. We reply fast and process orders same day.</div>
+      <div class="delivery-tag">WhatsApp · DM</div>
+    </div>
+    <div class="delivery-card">
+      <div class="delivery-icon">🛡️</div>
+      <div class="delivery-title">Trusted Quality</div>
+      <div class="delivery-desc">Every item comes verified. What you see on Instagram is exactly what you receive.</div>
+      <div class="delivery-tag">Guaranteed</div>
+    </div>
+  </section>
+
+  <!-- ── INSTAGRAM STRIP ─────────────────────────────── -->
+  <section class="instagram-section">
+    <div class="instagram-inner reveal">
+      <div class="section-eyebrow" style="justify-content:center; margin-bottom:16px;">Follow Along</div>
+      <p class="instagram-handle">Find us on Instagram <a href="https://instagram.com/watch_galoremw" target="_blank">@watch_galoremw</a></p>
+    </div>
+    <!--
+      Replace the emoji placeholders with actual product images:
+      <div class="insta-cell"><img src="images/gram1.jpg" alt="" /></div>
+    -->
+    <div class="insta-grid">
+      <img src="watch1.png" alt="">
+      <img src="watch2.png" alt="">
+      <img src="watch3.png" alt="">
+      <img src="watch4.png" alt="">
+    </div>
+  </section>
+
+  <!-- ── CONTACT BAR ─────────────────────────────────── -->
+  <div class="contact-bar">
+    <div class="contact-bar-left">
+      <div class="contact-bar-eyebrow">Get In Touch</div>
+      <div class="contact-bar-title">Ready to upgrade<br>your style?</div>
+    </div>
+    <div class="contact-bar-actions">
+      <a href="https://wa.me/265888810581" class="btn-dark" target="_blank">WhatsApp Us</a>
+      <a href="https://instagram.com/watch_galoremw" class="btn-outline-dark" target="_blank">@watch_galoremw</a>
+    </div>
+  </div>
+
+  <!-- ── FOOTER ──────────────────────────────────────── -->
+  <footer>
+    <div>
+      <div class="footer-logo">WatchGalore <span>265</span></div>
+      <div class="footer-sub">And Other Men's Essentials</div>
+    </div>
+    <ul class="footer-links">
+      <li><a href="#">Home</a></li>
+      <li><a href="#">Products</a></li>
+      <li><a href="#">About</a></li>
+      <li><a href="#">Contact</a></li>
+    </ul>
+    <div class="footer-copy">© 2026 WatchGalore 265 · Blantyre, Malawi</div>
+  </footer>
+
+  <!-- ── SCROLL REVEAL ───────────────────────────────── -->
+  <script>
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((e, i) => {
+        if (e.isIntersecting) {
+          setTimeout(() => e.target.classList.add('visible'), i * 80);
+          observer.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // Nav shrink on scroll
+    const nav = document.querySelector('nav');
+    window.addEventListener('scroll', () => {
+      nav.style.padding = window.scrollY > 60 ? '14px 60px' : '22px 60px';
+    });
+  </script>
+
+</body>
+</html>
